@@ -1,0 +1,17 @@
+{$DOGEAR_DOMAIN} {
+    header Strict-Transport-Security "max-age=31536000"
+    handle /metrics* {
+        respond 404
+    }
+    handle /api/* {
+        request_body {
+            max_size 136314880
+        }
+        reverse_proxy backend:8000 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy frontend:80
+    }
+}

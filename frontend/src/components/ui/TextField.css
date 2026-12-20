@@ -1,0 +1,72 @@
+.dogear-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dogear-field__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.dogear-field__control {
+  display: flex;
+  align-items: center;
+  min-height: var(--hit-target-min);
+  border: var(--border-width) solid var(--color-field-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  transition: border-color 120ms ease;
+}
+
+.dogear-field__control:focus-within {
+  outline: 3px solid var(--color-focus-outer);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-focus-inner);
+}
+
+.dogear-field__control--error {
+  border-color: var(--color-error-border);
+}
+
+.dogear-field__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.dogear-field__input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.dogear-field__trailing {
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+  flex-shrink: 0;
+}
+
+.dogear-field__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-error-text);
+}
+
+.dogear-field__helper {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

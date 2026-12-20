@@ -1,0 +1,33 @@
+# Optional production HTTPS deployment override using Caddy automatic TLS.
+# Usage: docker compose -f compose.yaml -f compose.https.yaml up -d --build
+# Pair with S3 storage: docker compose -f compose.yaml -f compose.s3.yaml -f compose.https.yaml up -d --build
+
+services:
+  backend:
+    environment:
+      ENVIRONMENT: production
+      COOKIE_SECURE: "true"
+      TRUST_PROXY_HEADERS: "true"
+      ALLOWED_ORIGINS: '["https://${DOGEAR_DOMAIN:?Set your public TLS hostname in DOGEAR_DOMAIN}"]'
+
+  frontend:
+    ports: !reset []
+  tls-proxy:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOGEAR_DOMAIN: ${DOGEAR_DOMAIN:?Set your public TLS hostname in DOGEAR_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_started
+
+volumes:
+  caddy_data:
+  caddy_config:

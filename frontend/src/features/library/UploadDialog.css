@@ -1,0 +1,63 @@
+.dogear-upload-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dogear-upload-dialog__meta {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.dogear-upload-dialog__picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dogear-upload-dialog__file-input {
+  width: 100%;
+  min-height: var(--hit-target-min);
+  padding: 10px 12px;
+  border: var(--border-width) solid var(--color-field-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.dogear-upload-dialog__hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.dogear-upload-dialog__progress,
+.dogear-upload-dialog__duplicate,
+.dogear-upload-dialog__error-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dogear-upload-dialog__progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dogear-upload-dialog__filename {
+  overflow-wrap: anywhere;
+}
+
+.dogear-upload-dialog__expiry {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.dogear-upload-dialog__dup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

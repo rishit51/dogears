@@ -1,0 +1,96 @@
+.dogear-cover {
+  width: 100%;
+  aspect-ratio: 0.76;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  padding: 11% 8% 8% 12%;
+  color: var(--color-accent-ink);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  container-type: inline-size;
+  transition: transform 140ms ease;
+}
+
+.dogear-cover:not(.dogear-cover--artwork)::before {
+  content: '';
+  position: absolute;
+  left: 5%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid rgba(20, 20, 20, 0.5);
+}
+
+.dogear-cover:not(:disabled):hover {
+  transform: rotate(-2deg);
+}
+
+.dogear-cover--artwork {
+  padding: 0;
+  background-color: var(--color-surface);
+}
+
+.dogear-cover__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dogear-cover__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 12cqw;
+  line-height: 0.96;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dogear-cover__symbol {
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-size: 46cqw;
+  line-height: 1;
+  text-align: center;
+}
+
+.dogear-cover__author {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 7cqw;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dogear-cover__badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 2px solid var(--color-button-outline);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cream);
+  color: var(--color-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dogear-cover--unavailable {
+  opacity: 0.9;
+}

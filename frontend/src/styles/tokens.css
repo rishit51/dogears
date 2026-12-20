@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+
+  /* App surfaces & ink (Light mode) */
+  --color-canvas: #fff1d9;
+  --color-surface: #fff9ec;
+  --color-text: #191613;
+  --color-text-muted: #5a5148;
+  --color-outline: #191613;
+  --color-field-border: #191613;
+  --color-field-secondary-stroke: transparent;
+
+  /* Brand accents (shared across light & dark) */
+  --color-orange: #ff702d;
+  --color-pink: #ff96b8;
+  --color-accent-ink: #181411;
+  --color-button-outline: #171411;
+  --color-cream: #fff3db;
+  --color-cream-highlight: #fff2dc;
+  --color-folder: #ffda78;
+
+  /* Status colors (always paired with icon + text) */
+  --color-error-bg: #ffe4e1;
+  --color-error-border: #9f1d1d;
+  --color-error-text: #7c1313;
+  --color-info-bg: #fff3db;
+  --color-info-border: #191613;
+  --color-info-text: #191613;
+
+  /* Focus ring */
+  --color-focus-outer: #191613;
+  --color-focus-inner: #fff9ec;
+
+  /* Highlight swatches (Phase 1 Section 6) */
+  --color-highlight-yellow: #ffca43;
+  --color-highlight-pink: #ff96b8;
+  --color-highlight-mint: #86e2c1;
+  --color-highlight-lavender: #a9adff;
+  --color-highlight-orange: #ff8444;
+
+  /* Reader themes (Phase 1 Section 5) */
+  --color-reader-light-bg: #ffffff;
+  --color-reader-light-fg: #191613;
+  --color-reader-paper-bg: #fff1d9;
+  --color-reader-paper-fg: #191613;
+  --color-reader-sepia-bg: #ebd6b2;
+  --color-reader-sepia-fg: #191613;
+  --color-reader-dark-bg: #1c1a20;
+  --color-reader-dark-fg: #fff0d8;
+  --color-reader-oled-bg: #000000;
+  --color-reader-oled-fg: #fff0d8;
+
+  /* Typography */
+  --font-display: 'DogearHeavy', 'Arial Black', Impact, sans-serif;
+  --font-body: Arial, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Borders, radii, shadows */
+  --border-width: 2px;
+  --radius-card: 13px;
+  --radius-pill: 30px;
+  --shadow-card: 4px 4px 0 var(--color-outline);
+  --shadow-cta: 3px 3px 0 var(--color-button-outline);
+
+  /* Sizing */
+  --hit-target-min: 44px;
+  --shell-max-width: min(1180px, 92%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #1c1a20;
+  --color-surface: #302c35;
+  --color-text: #fff0d8;
+  --color-text-muted: #cec3b3;
+  --color-outline: #090809;
+  /* Visible >=3:1 boundary stroke on dark interactive fields where ink outline blends */
+  --color-field-border: #968ca0;
+  --color-field-secondary-stroke: #968ca0;
+
+  --color-error-bg: #4a2026;
+  --color-error-border: #ff9e9e;
+  --color-error-text: #ffd6d6;
+  --color-info-bg: #3d3644;
+  --color-info-border: #968ca0;
+  --color-info-text: #fff0d8;
+
+  --color-focus-outer: #fff0d8;
+  --color-focus-inner: #1c1a20;
+}

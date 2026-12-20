@@ -1,0 +1,70 @@
+[project]
+name = "dogear-backend"
+version = "0.1.0"
+description = "Dogear self-hosted reading app backend"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "alembic>=1.15.0,<2.0",
+    "beautifulsoup4>=4.15.0",
+    "boto3>=1.45.5",
+    "defusedxml>=0.7.1",
+    "fastapi>=0.115.0,<1.0",
+    "fastapi-users[sqlalchemy]>=15.0.5",
+    "fonttools>=4.69.1",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.2.0,<4.0",
+    "pydantic-settings>=2.8.0,<3.0",
+    "pypdf>=7.4.2",
+    "pypdfium2>=5.15.2",
+    "sqlalchemy>=2.0.38,<3.0",
+    "structlog>=25.1.0,<26.0",
+    "uvicorn[standard]>=0.34.0,<1.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0,<1.0",
+    "mypy>=1.15.0,<2.0",
+    "pytest>=8.3.0,<10.0",
+    "ruff>=0.11.0,<1.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["app"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "RUF",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Query"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unused_configs = true
+plugins = []
+files = ["app", "tests", "tests_integration"]
+
+[[tool.mypy.overrides]]
+module = ["alembic.*", "boto3.*", "botocore.*", "defusedxml.*", "pypdfium2.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,43 @@
+services:
+  db:
+    image: paradedb/paradedb:0.28.2-pg17
+    environment:
+      POSTGRES_DB: dogear
+      POSTGRES_USER: dogear
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a hexadecimal database password in .env}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "dogear", "-d", "dogear"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://dogear:${POSTGRES_PASSWORD}@db:5432/dogear
+      STORAGE_ROOT: /data
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SECRET_KEY: ${SECRET_KEY:?Set a separate random session secret in .env}
+    volumes:
+      - books:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${DOGEAR_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  postgres:
+  books:

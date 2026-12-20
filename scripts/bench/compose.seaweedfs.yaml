@@ -1,0 +1,15 @@
+# Disposable SeaweedFS S3 service for M12 Compose S3 backup/restore verification.
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    command: ["server", "-s3", "-s3.port=8333", "-ip=0.0.0.0", "-ip.bind=0.0.0.0"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333/ || [ $? -eq 8 ]"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    depends_on:
+      seaweedfs:
+        condition: service_healthy

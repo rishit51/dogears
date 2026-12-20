@@ -1,0 +1,163 @@
+.dogear-pdf-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.dogear-pdf-viewport--paginated {
+  align-items: center;
+}
+
+.dogear-pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.dogear-pdf-pages--spread {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dogear-pdf-slot {
+  display: flex;
+  justify-content: center;
+}
+
+.dogear-pdf-page {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid rgba(25, 22, 19, 0.22);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  transition: transform 150ms ease;
+}
+
+.dogear-pdf-page__canvas {
+  display: block;
+}
+
+.dogear-pdf-page__text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.25;
+  line-height: 1;
+  user-select: text;
+}
+
+.dogear-pdf-page__text-layer span {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0% 0%;
+}
+
+.dogear-pdf-page--image-only .dogear-pdf-page__text-layer {
+  user-select: none;
+  pointer-events: none;
+}
+
+.dogear-pdf-page__links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dogear-pdf-page__highlights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dogear-pdf-highlight {
+  position: absolute;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+.dogear-pdf-highlight--yellow {
+  background-color: var(--color-highlight-yellow);
+}
+
+.dogear-pdf-highlight--pink {
+  background-color: var(--color-highlight-pink);
+}
+
+.dogear-pdf-highlight--mint {
+  background-color: var(--color-highlight-mint);
+}
+
+.dogear-pdf-highlight--lavender {
+  background-color: var(--color-highlight-lavender);
+}
+
+.dogear-pdf-highlight--orange {
+  background-color: var(--color-highlight-orange);
+}
+
+.dogear-pdf-highlight--active,
+.dogear-pdf-highlight:focus-visible {
+  opacity: 0.65;
+  outline: 2px solid var(--color-orange);
+}
+
+.dogear-pdf-page__search {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dogear-pdf-search-match {
+  position: absolute;
+  border-radius: 3px;
+  background-color: rgba(255, 112, 45, 0.28);
+}
+
+.dogear-pdf-search-match--active {
+  background-color: rgba(255, 112, 45, 0.55);
+  outline: 2px solid var(--color-outline);
+}
+
+.dogear-pdf-link {
+  position: absolute;
+  pointer-events: auto;
+  display: block;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dogear-pdf-link:hover,
+.dogear-pdf-link:focus-visible {
+  background-color: rgba(255, 112, 45, 0.16);
+  border-color: var(--color-orange);
+}
+
+.dogear-pdf-placeholder {
+  width: min(680px, 90vw);
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #191613;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}

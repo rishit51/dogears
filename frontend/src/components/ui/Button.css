@@ -1,0 +1,80 @@
+.dogear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--hit-target-min);
+  padding: 10px 19px;
+  border: var(--border-width) solid var(--color-button-outline);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+.dogear-btn--primary {
+  background-color: var(--color-orange);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-cta);
+}
+
+.dogear-btn--cream {
+  background-color: var(--color-cream);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-cta);
+}
+
+.dogear-btn--secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-field-border);
+  box-shadow: 3px 3px 0 var(--color-outline);
+}
+
+.dogear-btn--icon {
+  width: var(--hit-target-min);
+  height: var(--hit-target-min);
+  min-width: var(--hit-target-min);
+  padding: 0;
+  border-radius: 50%;
+  border-color: var(--color-outline);
+  background-color: var(--color-pink);
+  color: var(--color-accent-ink);
+}
+
+.dogear-btn--full {
+  width: 100%;
+}
+
+.dogear-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  text-decoration: underline;
+}
+
+.dogear-btn:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-button-outline);
+}
+
+.dogear-btn--icon:not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.dogear-btn:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .dogear-btn:not(.dogear-btn--icon) {
+    padding: 9px 15px;
+  }
+}

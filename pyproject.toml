@@ -1,0 +1,10 @@
+[project]
+name = "ai-reader"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Rishit", email = "ui21cs51@iiitsurat.ac.in" }
+]
+requires-python = ">=3.14"
+dependencies = []

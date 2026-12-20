@@ -1,0 +1,8 @@
+# Disposable 2-core / 2 GB host baseline constraint override for M12 benchmarks.
+services:
+  db:
+    cpus: "1.0"
+    mem_limit: 1024m
+  backend:
+    cpus: "1.0"
+    mem_limit: 1024m

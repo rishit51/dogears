@@ -1,0 +1,60 @@
+.dogear-book-dialog__title {
+  overflow-wrap: anywhere;
+}
+
+.dogear-book-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.dogear-book-dialog__meta {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dogear-book-dialog__meta dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.dogear-book-dialog__textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: var(--border-width) solid var(--color-field-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  resize: vertical;
+}
+
+.dogear-book-dialog__file-input {
+  width: 100%;
+  min-height: var(--hit-target-min);
+  padding: 10px 12px;
+  border: var(--border-width) solid var(--color-field-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dogear-book-dialog__warning {
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-info-border);
+  background-color: var(--color-info-bg);
+  font-size: 14px;
+}
+
+.dogear-book-dialog__reader-note {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.dogear-book-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

@@ -1,0 +1,224 @@
+.dogear-shell {
+  width: var(--shell-max-width);
+  margin: 24px auto 70px;
+}
+
+.dogear-signin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 15px;
+  margin-bottom: 32px;
+}
+
+.dogear-signin-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dogear-signin-main {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Pink illustrated banner (black ink preserved in both light and dark modes) */
+.dogear-signin-banner {
+  background-color: var(--color-pink);
+  color: var(--color-accent-ink);
+  padding: 28px;
+  min-height: 276px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 46%);
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.dogear-signin-banner__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dogear-signin-banner__headline {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.1vw, 72px);
+  font-weight: 900;
+  line-height: 0.89;
+  letter-spacing: -0.07em;
+  -webkit-text-stroke: 0.035em var(--color-accent-ink);
+}
+
+.dogear-signin-banner__bang {
+  color: var(--color-cream-highlight);
+  -webkit-text-stroke: 2px var(--color-accent-ink);
+}
+
+.dogear-signin-banner__lead {
+  max-width: 34ch;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dogear-signin-banner__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.dogear-signin-banner__img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  object-fit: contain;
+  /* Feather outer edges so the approved illustration blends cleanly onto #FF96B8 */
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+}
+
+/* Sign-in surface panel */
+.dogear-signin-panel {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.dogear-signin-panel__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dogear-signin-panel__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.dogear-signin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dogear-signin-alert,
+.dogear-signin-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.dogear-signin-alert {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  color: var(--color-error-text);
+  font-weight: 700;
+}
+
+.dogear-signin-notice {
+  background-color: var(--color-info-bg);
+  border-color: var(--color-info-border);
+  color: var(--color-info-text);
+}
+
+.dogear-signin-alert__icon,
+.dogear-signin-notice__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dogear-signin-panel__admin-note {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+/* Tablet & smaller desktop (<= 900px) */
+@media (max-width: 900px) {
+  .dogear-signin-main {
+    grid-template-columns: 1fr;
+  }
+
+  .dogear-signin-banner {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 42%);
+  }
+
+  .dogear-signin-banner__headline {
+    font-size: clamp(40px, 9vw, 64px);
+  }
+
+  .dogear-signin-panel {
+    padding: 20px;
+  }
+}
+
+/* Mobile (<= 640px): move artwork cleanly below headline so text never collides with cat */
+@media (max-width: 640px) {
+  .dogear-shell {
+    margin-top: 14px;
+    margin-bottom: 40px;
+  }
+
+  .dogear-signin-header {
+    padding: 9px 12px;
+    margin-bottom: 20px;
+  }
+
+  .dogear-signin-main {
+    gap: 14px;
+  }
+
+  .dogear-signin-banner {
+    grid-template-columns: 1fr;
+    padding: 22px 13px;
+    gap: 14px;
+  }
+
+  .dogear-signin-banner__headline {
+    font-size: clamp(36px, 11vw, 52px);
+  }
+
+  .dogear-signin-banner__img {
+    max-width: 240px;
+  }
+
+  .dogear-signin-panel {
+    padding: 18px 14px;
+    gap: 14px;
+  }
+}
+
+/* Very narrow viewports & large text zoom: keep compact and prevent horizontal clipping */
+@media (max-width: 360px) {
+  .dogear-signin-banner__headline {
+    font-size: 34px;
+  }
+}
